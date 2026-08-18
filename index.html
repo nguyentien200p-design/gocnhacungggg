@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Góc Nhà Cưng - Đồ gia dụng tiện ích, xinh xắn và gần gũi. Êm từng góc, ấm từng nhà.">
+  <title>Góc Nhà Cưng | Êm từng góc, ấm từng nhà</title>
+
+  <!-- Google Fonts theo yêu cầu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brown: #4b2e1e;
+      --cream: #f7f1e8;
+      --gold: #c8862b;
+      --pink: #e8b9b8;
+      --pink-soft: #f8dddd;
+      --green: #6f8060;
+      --white: #ffffff;
+      --text: #3f3027;
+      --shadow: 0 15px 40px rgba(75,46,30,.10);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* NAV */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(247,241,232,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(75,46,30,.08);
+    }
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      color: var(--brown);
+    }
+    .brand-mark {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+    }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      line-height: 1.05;
+    }
+    .brand-name span {
+      display: block;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: .62rem;
+      letter-spacing: 1.8px;
+      font-weight: 700;
+      margin-top: 3px;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      font-weight: 600;
+      font-size: .92rem;
+    }
+    .nav-links a {
+      position: relative;
+      padding: 8px 0;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: .25s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: var(--brown);
+      color: white;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding: 130px 0 70px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(232,185,184,.42), transparent 28%),
+        radial-gradient(circle at 90% 15%, rgba(200,134,43,.15), transparent 25%),
+        var(--cream);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 280px; height: 280px;
+      background: rgba(232,185,184,.22);
+      left: -130px; bottom: -90px;
+    }
+    .hero::after {
+      width: 220px; height: 220px;
+      border: 28px solid rgba(200,134,43,.10);
+      right: -70px; top: 160px;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--brown);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .6px;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--brown);
+    }
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: .98;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-slogan {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      max-width: 570px;
+      color: #6c5b50;
+      margin-bottom: 30px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 23px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(75,46,30,.16);
+    }
+    .btn-primary {
+      color: white;
+      background: var(--brown);
+    }
+    .btn-gold {
+      color: white;
+      background: var(--gold);
+    }
+    .btn-light {
+      color: var(--brown);
+      background: white;
+      border: 1px solid rgba(75,46,30,.1);
+    }
+    .hero-logo {
+      width: min(510px, 100%);
+      margin: auto;
+      filter: drop-shadow(0 25px 35px rgba(75,46,30,.14));
+      border-radius: 50%;
+    }
+
+    /* SECTION */
+    section { padding: 95px 0; scroll-margin-top: 80px; }
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 42px;
+    }
+    .section-kicker {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 800;
+      font-size: .78rem;
+      margin-bottom: 7px;
+    }
+    .section-head h2 {
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .section-head p { color: #74655b; }
+
+    /* SERVICES */
+    #dich-vu {
+      background: white;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service-card {
+      background: var(--cream);
+      border: 1px solid rgba(75,46,30,.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s;
+    }
+    .service-card:hover { transform: translateY(-6px); }
+    .service-img {
+      width: 100%;
+      aspect-ratio: 1 / .72;
+      object-fit: cover;
+    }
+    .service-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .service-tag {
+      display: inline-block;
+      width: fit-content;
+      background: var(--pink-soft);
+      color: var(--brown);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .service-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      color: #716259;
+      font-size: .92rem;
+      margin-bottom: 15px;
+    }
+    .price {
+      color: var(--gold);
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: auto;
+      margin-bottom: 16px;
+    }
+    .service-card .btn { width: 100%; }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-photo {
+      border-radius: 30px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+    }
+    .about-copy h2 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .about-copy p {
+      color: #69594e;
+      margin-bottom: 14px;
+    }
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .value {
+      background: white;
+      border-radius: 18px;
+      padding: 15px;
+      text-align: center;
+      border: 1px solid rgba(75,46,30,.07);
+    }
+    .value strong {
+      display: block;
+      color: var(--brown);
+      margin-top: 5px;
+      font-size: .86rem;
+    }
+    .value span { font-size: 1.35rem; }
+
+    /* ORDER */
+    #dat-hang {
+      background:
+        linear-gradient(135deg, rgba(232,185,184,.25), rgba(200,134,43,.08)),
+        var(--cream);
+    }
+    .order-box {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      padding: clamp(25px, 5vw, 45px);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+    .order-box h2 {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .order-box > p {
+      text-align: center;
+      color: #74655b;
+      margin-bottom: 28px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--brown);
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #e3d6ca;
+      background: #fffdf9;
+      border-radius: 13px;
+      padding: 12px 14px;
+      color: var(--text);
+      outline: none;
+      transition: .2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200,134,43,.12);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .form-submit { margin-top: 8px; }
+    .form-submit .btn { width: 100%; }
+    .success {
+      display: none;
+      margin-top: 16px;
+      padding: 13px 16px;
+      background: #edf4e9;
+      color: #4f6846;
+      border-radius: 13px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown);
+      color: #f7eee4;
+      padding: 55px 0 25px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 35px;
+    }
+    footer h3 {
+      color: white;
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+    }
+    footer h4 {
+      color: #e9c38b;
+      margin-bottom: 10px;
+    }
+    footer p, footer a {
+      color: #e5d6c8;
+      font-size: .9rem;
+    }
+    footer a:hover { color: white; }
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.14);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: .78rem;
+      color: #cbb9a9;
+    }
+
+    /* TO TOP */
+    #topBtn {
+      position: fixed;
+      right: 20px; bottom: 20px;
+      width: 44px; height: 44px;
+      border: 0; border-radius: 50%;
+      background: var(--gold);
+      color: white;
+      cursor: pointer;
+      display: none;
+      z-index: 900;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,.14);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-copy { text-align: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .actions { justify-content: center; }
+      .hero-logo { width: min(430px, 80%); }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .nav-inner { min-height: 68px; }
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 68px; left: 4%;
+        width: 92%;
+        background: rgba(247,241,232,.98);
+        border-radius: 18px;
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        box-shadow: var(--shadow);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        display: block;
+        padding: 12px 14px;
+        border-radius: 10px;
+      }
+      .nav-links a:hover { background: rgba(232,185,184,.22); }
+      .nav-links a::after { display: none; }
+      .hero { padding-top: 110px; }
+      section { padding: 72px 0; }
+      .service-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .values { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#trang-chu" aria-label="Góc Nhà Cưng">
+        <img class="brand-mark" src="assets/logo.png" alt="Logo Góc Nhà Cưng">
+        <div class="brand-name">Góc Nhà Cưng<span>ĐỒ GIA DỤNG</span></div>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#trang-chu">Trang chủ</a></li>
+        <li><a href="#dich-vu">Dịch vụ</a></li>
+        <li><a href="#ve-chung-toi">Về chúng tôi</a></li>
+        <li><a href="#dat-hang">Đặt hàng</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="trang-chu">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">ĐỒ GIA DỤNG • TIỆN ÍCH • DỄ THƯƠNG</div>
+          <h1>Góc Nhà <span>Cưng</span></h1>
+          <p class="hero-slogan">“Êm từng góc, ấm từng nhà”</p>
+          <p class="hero-desc">
+            Những món đồ gia dụng nhỏ xinh, tiện dụng và gần gũi,
+            giúp căn nhà của bạn thêm gọn gàng, ấm áp và có chất riêng.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#dich-vu">Khám phá sản phẩm</a>
+            <a class="btn btn-light" href="#dat-hang">Đặt ngay</a>
+          </div>
+        </div>
+
+        <div>
+          <img class="hero-logo" src="assets/logo-hero.png" alt="Góc Nhà Cưng - Êm từng góc, ấm từng nhà">
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="dich-vu">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Sản phẩm nổi bật</div>
+          <h2>Chọn một món cưng cho nhà</h2>
+          <p>Những sản phẩm thiết thực, dễ dùng và phù hợp với căn bếp cũng như không gian sống hiện đại.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <img class="service-img" src="assets/san-pham-binh-giu-nhiet.png" alt="Bình giữ nhiệt">
+            <div class="service-body">
+              <span class="service-tag">Góc tiện ích</span>
+              <h3>Nước Cưng</h3>
+              <p>Bình giữ nhiệt nhỏ gọn, xinh xắn – đồng hành cùng bạn đi học, đi làm mỗi ngày.</p>
+              <div class="price">Từ 120.000đ</div>
+              <button class="btn btn-gold choose-btn" data-package="Nước Cưng">Chọn</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img class="service-img" src="assets/san-pham-thot-khang-khuan.png" alt="Thớt kháng khuẩn">
+            <div class="service-body">
+              <span class="service-tag">Góc bếp</span>
+              <h3>Bếp Cưng</h3>
+              <p>Thớt và dụng cụ bếp tiện lợi, giúp việc chuẩn bị món ăn trở nên nhẹ nhàng hơn.</p>
+              <div class="price">Từ 80.000đ</div>
+              <button class="btn btn-gold choose-btn" data-package="Bếp Cưng">Chọn</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img class="service-img" src="assets/san-pham-hop-bao-quan.png" alt="Hộp bảo quản thực phẩm">
+            <div class="service-body">
+              <span class="service-tag">Góc gọn gàng</span>
+              <h3>Nhà Gọn</h3>
+              <p>Hộp bảo quản giúp sắp xếp thực phẩm ngăn nắp, tiết kiệm không gian và dễ sử dụng.</p>
+              <div class="price">Từ 190.000đ</div>
+              <button class="btn btn-gold choose-btn" data-package="Nhà Gọn">Chọn</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="ve-chung-toi">
+      <div class="container about-grid">
+        <div>
+          <img class="about-photo" src="assets/about-goc-nha-cung.png" alt="Đồ gia dụng cho căn bếp">
+        </div>
+        <div class="about-copy">
+          <div class="section-kicker">Về Góc Nhà Cưng</div>
+          <h2>Chăm chút từng góc nhỏ, vun đầy yêu thương.</h2>
+          <p>
+            Góc Nhà Cưng bắt đầu từ một mong muốn giản dị: biến những món đồ gia dụng quen thuộc
+            thành những sản phẩm vừa tiện lợi, vừa khiến bạn thấy yêu căn nhà của mình hơn.
+          </p>
+          <p>
+            Lấy cảm hứng từ sự mộc mạc, ấm áp và gần gũi, chúng mình chọn những sản phẩm
+            <strong>đẹp – tiện – dễ dùng</strong> cho căn bếp và không gian sống hiện đại.
+          </p>
+
+          <div class="values">
+            <div class="value"><span>🏡</span><strong>Gần gũi</strong></div>
+            <div class="value"><span>✨</span><strong>Tiện dụng</strong></div>
+            <div class="value"><span>💛</span><strong>Chọn bằng tâm</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section id="dat-hang">
+      <div class="container">
+        <div class="order-box">
+          <h2>Đặt món cưng cho nhà</h2>
+          <p>Điền thông tin bên dưới, Góc Nhà Cưng sẽ liên hệ xác nhận đơn cho bạn.</p>
+
+          <form id="orderForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Họ tên *</label>
+                <input id="name" name="name" type="text" placeholder="Nguyễn Văn A" required>
+              </div>
+
+              <div class="field">
+                <label for="phone">SĐT *</label>
+                <input id="phone" name="phone" type="tel" placeholder="0393 584 129" required>
+              </div>
+
+              <div class="field full">
+                <label for="package">Gói dịch vụ / sản phẩm *</label>
+                <select id="package" name="package" required>
+                  <option value="">-- Chọn sản phẩm --</option>
+                  <option>Nước Cưng – Từ 120.000đ</option>
+                  <option>Bếp Cưng – Từ 80.000đ</option>
+                  <option>Nhà Gọn – Từ 190.000đ</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="note">Ghi chú</label>
+                <textarea id="note" name="note" placeholder="Ví dụ: màu sắc, số lượng, thời gian nhận hàng..."></textarea>
+              </div>
+
+              <div class="field full form-submit">
+                <button class="btn btn-primary" type="submit">Gửi yêu cầu đặt hàng 💛</button>
+              </div>
+            </div>
+            <div class="success" id="successMsg">
+              Cảm ơn bạn! Góc Nhà Cưng đã nhận thông tin và sẽ liên hệ xác nhận đơn sớm nhất.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Góc Nhà Cưng</h3>
+          <p>Êm từng góc, ấm từng nhà.</p>
+          <p style="margin-top:8px;">Đồ gia dụng tiện ích, xinh xắn và gần gũi cho không gian sống của bạn.</p>
+        </div>
+
+        <div>
+          <h4>Liên hệ</h4>
+          <p>📞 SĐT: <a href="tel:0393584129">0393 584 129</a></p>
+          <p>💬 Zalo: <a href="https://zalo.me/0393584129" target="_blank" rel="noopener">0393 584 129</a></p>
+          <p>📘 Facebook: <a href="#" onclick="alert('Bạn có thể thay dấu # bằng link Facebook của Góc Nhà Cưng.'); return false;">Góc Nhà Cưng</a></p>
+        </div>
+
+        <div>
+          <h4>Thông tin cửa hàng</h4>
+          <p>📍 Thuận Giao, Thuận An, Bình Dương</p>
+          <p>🕘 Thứ 2 – Chủ nhật</p>
+          <p>⏰ 9:00 – 22:00</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Góc Nhà Cưng. All rights reserved.</span>
+        <span>Đồ xinh, nhà tiện 💛</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="topBtn" title="Lên đầu trang">↑</button>
+
+  <script>
+    // Menu mobile
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+
+    // Đóng menu khi bấm link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // Nút Chọn trên card -> tự điền form
+    document.querySelectorAll('.choose-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const packageName = btn.dataset.package;
+        const select = document.getElementById('package');
+        [...select.options].forEach(option => {
+          if (option.textContent.startsWith(packageName)) {
+            select.value = option.value;
+          }
+        });
+        document.getElementById('dat-hang').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Form demo
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const phone = document.getElementById('phone').value.trim();
+      const phonePattern = /^[0-9\s+.-]{9,15}$/;
+
+      if (!phonePattern.test(phone)) {
+        alert('Vui lòng nhập số điện thoại hợp lệ.');
+        document.getElementById('phone').focus();
+        return;
+      }
+
+      document.getElementById('successMsg').style.display = 'block';
+      this.reset();
+      document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Nút lên đầu trang
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => {
+      topBtn.style.display = window.scrollY > 500 ? 'block' : 'none';
+    });
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
